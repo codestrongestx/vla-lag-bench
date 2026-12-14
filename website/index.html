@@ -7,13 +7,52 @@
 <!-- Every sentence on this page is the arXiv paper's (arXiv:2611.03103); scripts/build_website.py checks each one
      against the arXiv source. Text written only for the website, which describes the page's own media, is marked
      data-web. -->
-<meta name="description" content="VLALagBench links VLA inference latency to task success through observation staleness and idle time, enabling a compact model to predict success at unseen latencies and choose the execution mode for a given deployment.">
+<meta name="description" content="Official VLALagBench project page. Explore how VLA inference latency affects robot manipulation through benchmark results, video demos, code and data.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="VLALagBench: Understanding When and Why VLA Inference Latency Matters">
 <meta property="og:description" content="Using VLALagBench, we find that even a modest inference latency of 100 ms can nearly halve task success on moving targets, with sensitivity varying substantially across tasks and policies.">
 <meta property="og:image" content="https://codestrongestx.github.io/vla-lag-bench/media/og.jpg">
 <meta property="og:url" content="https://codestrongestx.github.io/vla-lag-bench/">
 <link rel="canonical" href="https://codestrongestx.github.io/vla-lag-bench/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://codestrongestx.github.io/vla-lag-bench/",
+  "name": "VLALagBench: Understanding When and Why VLA Inference Latency Matters",
+  "inLanguage": "en",
+  "image": "https://codestrongestx.github.io/vla-lag-bench/media/og.jpg",
+  "mainEntity": {
+    "@type": "SoftwareSourceCode",
+    "name": "VLALagBench",
+    "url": "https://codestrongestx.github.io/vla-lag-bench/",
+    "codeRepository": "https://github.com/codestrongestx/vla-lag-bench",
+    "programmingLanguage": "Python"
+  },
+  "citation": {
+    "@type": "ScholarlyArticle",
+    "headline": "VLALagBench: Understanding When and Why VLA Inference Latency Matters",
+    "url": "https://arxiv.org/abs/2611.03103",
+    "identifier": "arXiv:2611.03103",
+    "author": [
+      {"@type": "Person", "name": "Qi Wen"},
+      {"@type": "Person", "name": "Borui Xu"},
+      {"@type": "Person", "name": "Hussein Amro"},
+      {"@type": "Person", "name": "Hongshi Tan"},
+      {"@type": "Person", "name": "Hanmin Lin"},
+      {"@type": "Person", "name": "Chaoyi Ruan"},
+      {"@type": "Person", "name": "Shanghao Liu"},
+      {"@type": "Person", "name": "Gang Yang"},
+      {"@type": "Person", "name": "Yuejiang Liu"},
+      {"@type": "Person", "name": "Jiafei Duan"},
+      {"@type": "Person", "name": "Bingsheng He"},
+      {"@type": "Person", "name": "Jason Clemons"},
+      {"@type": "Person", "name": "Christos Kozyrakis"},
+      {"@type": "Person", "name": "Wenqi Jiang"}
+    ]
+  }
+}
+</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Ccircle cx='12.5' cy='16' r='6' fill='none' stroke='%23777' stroke-width='2.4'/%3E%3Ccircle cx='19.5' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
@@ -110,8 +149,10 @@
   </figure>
   <p>We select four representative tasks that cover distinct ways a robot interacts with a moving target. Each target moves at a constant speed along a closed, nearly elliptical path that avoids collisions with background objects in LIBERO's original layouts.</p>
 
+  <h2 id="demos" data-web>VLA inference latency in action</h2>
+  <p data-web>Compare execution modes side by side in <a href="#simulation">four simulated tasks</a> and on <a href="#real-robot">an SO-101 arm</a>. Each video shows individual runs. The <a href="#found">benchmark results</a> show how often the robot succeeds across trials.</p>
   <div class="demos wide">
-    <div class="demo">
+    <div class="demo" id="simulation">
       <div class="demo-head">
         <button class="replay" type="button" data-replay="demo-release" aria-label="Replay release"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8.5A5 5 0 1 1 11.3 4.4"/><path d="M11.8 1.9v2.9H8.9"/></svg></button>
         <h3>Release</h3>
@@ -172,7 +213,7 @@
     </div>
   </div>
   <div class="demos wide">
-    <div class="demo" style="--gap: calc(100% * 24 / 1968)">
+    <div class="demo" id="real-robot" style="--gap: calc(100% * 24 / 1968)">
       <div class="demo-head">
         <button class="replay" type="button" data-replay="demo-real" aria-label="Replay the real-robot rollouts"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8.5A5 5 0 1 1 11.3 4.4"/><path d="M11.8 1.9v2.9H8.9"/></svg></button>
         <h3>Release small</h3>

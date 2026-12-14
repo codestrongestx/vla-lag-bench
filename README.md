@@ -1,5 +1,7 @@
 # VLALagBench
 
+[**VLALagBench project website**](https://codestrongestx.github.io/vla-lag-bench/) · [**Paper**](https://arxiv.org/abs/2611.03103) · [**Video demos**](https://codestrongestx.github.io/vla-lag-bench/#demos)
+
 Code and data for *VLALagBench: Understanding When and Why VLA Inference
 Latency Matters*. The Python package is `vlalagbench`.
 
@@ -10,10 +12,8 @@ Jason Clemons⁴, Christos Kozyrakis³⁴, Wenqi Jiang¹
 ¹National University of Singapore, ²Nanyang Technological University,
 ³Stanford University, ⁴NVIDIA
 
-📄 **Paper:** [VLALagBench: Understanding When and Why VLA Inference Latency Matters](https://arxiv.org/abs/2611.03103)
-
 <p align="center">
-  <a href="https://arxiv.org/abs/2611.03103">
+  <a href="https://codestrongestx.github.io/vla-lag-bench/">
     <img src="docs/figures/overview.png" alt="VLALagBench combines dynamic manipulation tasks, a systematic study of inference latency, and a model that predicts task success." width="100%">
   </a>
 </p>
